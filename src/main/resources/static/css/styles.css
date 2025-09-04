@@ -1,0 +1,97 @@
+::selection {
+  background-color: #fe7743;
+  color: white;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+/* header */
+
+header {
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.menu-item {
+  position: relative;
+  padding-bottom: 5px;
+  color: black;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.menu-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #fe7743;
+  transition: width 0.3s ease;
+}
+
+.menu-item:hover::after {
+  width: 100%;
+}
+
+#mobile-menu-button {
+  color: black;
+}
+
+#mobile-menu {
+  background-color: #ffffff;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#close-menu-button {
+  color: black;
+}
+
+#mobile-menu .menu-item {
+  color: black;
+  font-size: 2rem;
+}
+
+/*  */
+/* main */
+/*  */
+
+ul {
+  padding-left: 40px;
+}
+ul li {
+  list-style-type: disc;
+}
+
+ul li::marker {
+  color: #fe7743;
+  font-size: 1em;
+}
+
+ol {
+  padding-left: 40px; /* Отступ слева, как у ненумерованного списка */
+}
+
+ol li {
+  list-style-type: decimal; /* Десятичные числа для нумерованного списка */
+}
+
+ol li::marker {
+  color: #fe7743; /* Цвет маркера */
+  font-size: 1em; /* Размер шрифта маркера */
+}
+
+main {
+  margin-top: 10px;
+}

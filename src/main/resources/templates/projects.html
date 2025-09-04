@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/head :: common-head('Наши проекты')}"></head>
+
+  <body class="bg-white text-black h-full flex flex-col min-h-screen">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+
+    <main class="flex-grow">
+      <section class="container mx-auto px-4 sm:px-0 py-16">
+        <div class="mb-8 flex justify-between items-center">
+          <h2 class="text-3xl md:text-5xl lg:text-7xl font-extrabold">
+            Наши работы
+          </h2>
+
+          <button
+            id="filter-toggle"
+            class="md:hidden bg-orange-500 text-white px-4 py-2 rounded-md flex items-center gap-2"
+          >
+            <span>Фильтры</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-8">
+          <div
+            id="filter-sidebar"
+            class="w-full md:w-64 shrink-0 hidden md:block"
+          >
+            <div class="bg-gray-50 p-4 rounded-lg shadow">
+              <h3 class="text-xl font-bold mb-4">Фильтры</h3>
+
+              <form id="filter-form" th:action="@{/projects}" method="get">
+                <input type="hidden" name="page" th:value="${currentPage}" />
+                <input type="hidden" name="size" th:value="${pageSize}" />
+
+                <div class="mb-6">
+                  <label class="block text-gray-700 font-medium mb-2"
+                    >Отрасль</label
+                  >
+                  <select
+                    name="industry"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option value="">Все отрасли</option>
+                    <option
+                      th:each="ind : ${allIndustries}"
+                      th:value="${ind.id}"
+                      th:text="${ind.name}"
+                      th:selected="${selectedIndustry != null && selectedIndustry == ind.id}"
+                    ></option>
+                  </select>
+                </div>
+
+                <div class="mb-6">
+                  <label class="block text-gray-700 font-medium mb-2"
+                    >Услуги</label
+                  >
+                  <div class="max-h-60 overflow-y-auto pr-2">
+                    <div th:each="service : ${allServices}" class="mb-2">
+                      <label class="flex items-center">
+                        <input
+                          type="checkbox"
+                          name="services"
+                          th:value="${service.id}"
+                          th:checked="${selectedServices.contains(service.id)}"
+                          class="mr-2 rounded text-orange-500 focus:ring-orange-500"
+                        />
+                        <span
+                          th:text="${service.name}"
+                          class="text-gray-700"
+                        ></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex gap-2">
+                  <button
+                    type="submit"
+                    class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-md transition"
+                  >
+                    Применить
+                  </button>
+                  <a
+                    href="/projects"
+                    class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-md text-center transition"
+                  >
+                    Сбросить
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="w-full">
+            <div
+              th:if="${projectsPage.empty}"
+              class="bg-gray-50 rounded-lg p-8 text-center"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-16 w-16 mx-auto text-gray-400 mb-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <p class="text-xl text-gray-500 mb-2">Проекты не найдены</p>
+              <p class="text-gray-400">
+                Попробуйте изменить параметры фильтра или сбросить его
+              </p>
+            </div>
+
+            <div
+              th:if="${!projectsPage.empty}"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              <div
+                th:each="project : ${projectsPage.content}"
+                class="relative aspect-square overflow-hidden rounded-md shadow-md"
+              >
+                <img
+                  th:src="${project.thumbnail}"
+                  alt="Project image"
+                  class="w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-110"
+                />
+
+                <div class="absolute top-2 left-2 flex flex-wrap gap-2">
+                  <span
+                    th:each="service : ${project.services}"
+                    class="bg-white text-black rounded-lg px-3 py-1 text-sm font-medium flex items-center"
+                  >
+                    <span class="text-[#FE7743] mr-1">#</span>
+                    <span th:text="${service}"></span>
+                  </span>
+                </div>
+
+                <div
+                  class="absolute bottom-0 left-0 w-full bg-black/50 backdrop-blur-sm p-4"
+                >
+                  <a th:href="@{'/projects/' + ${project.id}}" class="block">
+                    <h3
+                      th:text="${project.name}"
+                      class="text-2xl md:text-3xl font-extrabold text-white drop-shadow-lg hover:underline transition"
+                    ></h3>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              th:if="${projectsPage.totalPages > 1}"
+              class="mt-8 flex justify-center items-center space-x-2"
+            >
+              <a
+                th:href="@{/projects(page=${projectsPage.number - 1}, size=${projectsPage.size}, industry=${selectedIndustry}, services=${selectedServices})}"
+                th:classappend="${projectsPage.hasPrevious ? 'bg-orange-500 hover:bg-orange-600 text-white' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}"
+                class="px-4 py-2 rounded-md transition-colors duration-200"
+                th:unless="${!projectsPage.hasPrevious}"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 rtl:rotate-180"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+              <span
+                th:if="${!projectsPage.hasPrevious}"
+                class="px-4 py-2 rounded-md bg-gray-300 text-gray-500 cursor-not-allowed"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 rtl:rotate-180"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </span>
+
+              <th:block
+                th:with="currentPage=${projectsPage.number}, totalPages=${projectsPage.totalPages},
+                         startPage=${T(java.lang.Math).max(0, currentPage - 2)},
+                         endPage=${T(java.lang.Math).min(totalPages - 1, currentPage + 2)}"
+              >
+                <a
+                  th:if="${startPage > 0}"
+                  th:href="@{/projects(page=0, size=${projectsPage.size}, industry=${selectedIndustry}, services=${selectedServices})}"
+                  th:class="${currentPage == 0 ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} + ' px-4 py-2 rounded-md transition-colors duration-200'"
+                  >1</a
+                >
+                <span th:if="${startPage > 1}" class="px-2 py-2 text-gray-700"
+                  >...</span
+                >
+
+                <a
+                  th:each="i : ${#numbers.sequence(startPage, endPage)}"
+                  th:href="@{/projects(page=${i}, size=${projectsPage.size}, industry=${selectedIndustry}, services=${selectedServices})}"
+                  th:text="${i + 1}"
+                  th:classappend="${i == currentPage ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}"
+                  class="px-4 py-2 rounded-md transition-colors duration-200"
+                ></a>
+
+                <span
+                  th:if="${endPage < totalPages - 2}"
+                  class="px-2 py-2 text-gray-700"
+                  >...</span
+                >
+                <a
+                  th:if="${endPage < totalPages - 1}"
+                  th:href="@{/projects(page=${totalPages - 1}, size=${projectsPage.size}, industry=${selectedIndustry}, services=${selectedServices})}"
+                  th:text="${totalPages}"
+                  th:class="${currentPage == totalPages - 1 ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} + ' px-4 py-2 rounded-md transition-colors duration-200'"
+                ></a>
+              </th:block>
+
+              <a
+                th:href="@{/projects(page=${projectsPage.number + 1}, size=${projectsPage.size}, industry=${selectedIndustry}, services=${selectedServices})}"
+                th:classappend="${projectsPage.hasNext ? 'bg-orange-500 hover:bg-orange-600 text-white' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}"
+                class="px-4 py-2 rounded-md transition-colors duration-200"
+                th:unless="${!projectsPage.hasNext}"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 rtl:rotate-180"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+              <span
+                th:if="${!projectsPage.hasNext}"
+                class="px-4 py-2 rounded-md bg-gray-300 text-gray-500 cursor-not-allowed"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 rtl:rotate-180"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterToggle = document.getElementById("filter-toggle");
+        const filterSidebar = document.getElementById("filter-sidebar");
+
+        filterToggle.addEventListener("click", function () {
+          if (filterSidebar.classList.contains("hidden")) {
+            filterSidebar.classList.remove("hidden");
+            filterSidebar.classList.add("block");
+          } else {
+            filterSidebar.classList.add("hidden");
+            filterSidebar.classList.remove("block");
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 768) {
+            filterSidebar.classList.remove("hidden");
+            filterSidebar.classList.add("block");
+          } else {
+            if (
+              !filterSidebar.classList.contains("hidden") &&
+              !filterSidebar.classList.contains("block")
+            ) {
+              filterSidebar.classList.add("hidden");
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

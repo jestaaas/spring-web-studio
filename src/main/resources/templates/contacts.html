@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+  <head th:replace="~{fragments/head :: common-head('Контакты')}"></head>
+  <body class="flex flex-col">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+
+    <main class="container mx-auto py-[60px] px-4 sm:px-0">
+      <h1
+        class="text-5xl md:text-7xl lg:text-9xl text-left max-w-[1200px] mb-8"
+      >
+        Наши <span class="text-[#FE7743]">контакты</span>
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="p-4 sm:p-6 bg-white rounded-md shadow-md">
+          <h2 class="text-3xl font-semibold mb-4">Свяжитесь с нами</h2>
+          <p class="text-xl mb-4">
+            Мы всегда открыты для новых проектов и сотрудничества. Свяжитесь с
+            нами любым удобным способом:
+          </p>
+          <ul class="list-none pl-0 mb-6">
+            <li class="mb-2">
+              <strong class="font-semibold">Телефон:</strong>
+              <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a>
+            </li>
+            <li class="mb-2">
+              <strong class="font-semibold">Email:</strong>
+              <a href="mailto:info@example.com">info@example.com</a>
+            </li>
+          </ul>
+
+          <h2 class="text-3xl font-semibold mb-4">Наш адрес</h2>
+          <p class="text-xl mb-6">
+            123456, г. Примерный, ул. Удачная, д. 7, офис 3
+          </p>
+
+          <h2 class="text-3xl font-semibold mb-4">Реквизиты ООО "Пример"</h2>
+          <ul class="list-none pl-0">
+            <li class="mb-2">
+              <strong class="font-semibold">Директор:</strong> Иванов Иван
+              Иванович
+            </li>
+            <li class="mb-2">
+              <strong class="font-semibold">ИНН:</strong> 1234567890
+            </li>
+            <li class="mb-2">
+              <strong class="font-semibold">КПП:</strong> 0987654321
+            </li>
+            <li class="mb-2">
+              <strong class="font-semibold">ОГРН:</strong> 1122334455667
+            </li>
+          </ul>
+        </div>
+        <div class="relative overflow-hidden rounded-md shadow-md">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=37.617634%2C55.755818&z=16&l=map"
+            width="100%"
+            height="400"
+            frameborder="0"
+            allowfullscreen="true"
+            style="position: relative"
+          ></iframe>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+  </body>
+</html>

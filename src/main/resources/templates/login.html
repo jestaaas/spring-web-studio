@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f3f4f6; /* Светло-серый фон как у админ-панели */
+        color: #374151; /* Более темный серый цвет текста */
+      }
+
+      .container {
+        background-color: #fff;
+        padding: 30px; /* Увеличим отступы */
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Более современная тень */
+        max-width: 400px; /* Уменьшим максимальную ширину */
+        width: 100%;
+      }
+
+      h2 {
+        color: #374151;
+        text-align: center;
+        margin-bottom: 25px; /* Увеличим отступ снизу */
+        font-size: 2xl; /* Больший размер шрифта */
+        font-weight: 600; /* Полужирный шрифт */
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px; /* Увеличим отступ снизу */
+        font-weight: 500; /* Средняя жирность шрифта */
+        color: #374151;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: calc(100% - 20px); /* Учтем внутренние отступы */
+        padding: 12px; /* Увеличим внутренние отступы */
+        margin-bottom: 20px; /* Увеличим отступ снизу */
+        border: 1px solid #d1d5db; /* Светло-серая граница */
+        border-radius: 6px; /* Более скругленные углы */
+        box-sizing: border-box;
+        font-size: 1rem;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="password"]:focus {
+        outline: none;
+        border-color: #fe7743; /* Оранжевый цвет при фокусе */
+        box-shadow: 0 0 0 2px rgba(254, 119, 67, 0.25); /* Тень при фокусе */
+      }
+
+      button[type="submit"] {
+        background-color: #fe7743; /* Оранжевый цвет кнопки */
+        color: white;
+        padding: 12px 20px; /* Увеличим внутренние отступы */
+        border: none;
+        border-radius: 6px; /* Более скругленные углы */
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        width: 100%; /* Кнопка на всю ширину */
+        transition: background-color 0.2s ease-in-out; /* Плавный переход цвета */
+      }
+
+      button[type="submit"]:hover {
+        background-color: #e66a3b; /* Более темный оттенок оранжевого при наведении */
+      }
+
+      .link-button {
+        background: none;
+        border: none;
+        color: #fe7743; /* Оранжевый цвет ссылки */
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0;
+        font-size: inherit;
+        transition: color 0.2s ease-in-out; /* Плавный переход цвета */
+      }
+
+      .link-button:hover {
+        color: #e66a3b; /* Более темный оттенок оранжевого при наведении */
+      }
+
+      .alert {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+      }
+
+      .alert-danger {
+        background-color: #fdecea;
+        color: #dc2626;
+        border: 1px solid #e74c3c;
+      }
+
+      .alert-success {
+        background-color: #f0fdf4;
+        color: #16a34a;
+        border: 1px solid #2ecc71;
+      }
+
+      .text-danger {
+        color: #dc2626;
+        font-size: 0.875em;
+      }
+
+      p {
+        text-align: center;
+        margin-top: 20px;
+        color: #4b5563; /* Более светлый серый цвет текста */
+      }
+
+      p a {
+        color: #fe7743;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease-in-out;
+      }
+
+      p a:hover {
+        color: #e66a3b;
+        text-decoration: underline;
+      }
+
+      nav ul {
+        list-style-type: none;
+        padding: 0;
+        text-align: center;
+      }
+
+      nav ul li {
+        display: inline;
+        margin-right: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Вход в систему</h2>
+
+      <div th:if="${param.error}" class="alert alert-danger">
+        Неверный email или пароль.
+      </div>
+      <div th:if="${param.logout}" class="alert alert-success">
+        Вы успешно вышли из системы.
+      </div>
+      <div
+        th:if="${successMessage}"
+        class="alert alert-success"
+        th:text="${successMessage}"
+      ></div>
+
+      <form th:action="@{/login}" method="post">
+        <div>
+          <label for="username">Email:</label>
+          <input
+            type="email"
+            id="username"
+            name="username"
+            required
+            autofocus
+          />
+        </div>
+        <div>
+          <label for="password">Пароль:</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <div>
+          <button type="submit">Войти</button>
+        </div>
+      </form>
+      <p>Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a></p>
+    </div>
+  </body>
+</html>

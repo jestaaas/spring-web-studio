@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+  <head th:replace="~{fragments/head :: common-head('О нас')}">
+    <meta
+      name="description"
+      content="Узнайте больше о WebStudio: наша история, миссия, ценности и технологии, которые мы используем для создания успешных веб-проектов."
+    />
+  </head>
+  <body class="flex flex-col">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+    <main class="container mx-auto py-16 px-4 sm:px-0 animate-fade-in delay-1s">
+      <section class="mb-12">
+        <h1 class="text-5xl md:text-7xl lg:text-9xl text-center mb-8">
+          О WebStudio
+        </h1>
+        <p class="text-lg md:text-xl lg:text-2xl text-center text-gray-700">
+          Мы — digital-продакшн полного цикла, помогающий бизнесам расти и
+          достигать успеха в онлайн-мире.
+        </p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-4xl md:text-5xl lg:text-6xl my-8">Наша история</h2>
+        <p class="text-lg md:text-xl">
+          Компания WebStudio была основана в [год основания] году командой
+          единомышленников, увлеченных веб-технологиями и желанием создавать
+          по-настоящему работающие решения для бизнеса. С самого начала мы
+          стремились к тому, чтобы каждый наш проект был не просто красивым
+          сайтом, а мощным инструментом для достижения целей наших клиентов. За
+          годы работы мы накопили богатый опыт, успешно реализовали более 1000
+          проектов и заслужили доверие множества компаний.
+        </p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-4xl md:text-5xl lg:text-6xl my-8">Наша миссия</h2>
+        <p class="text-lg md:text-xl">
+          Наша миссия — создавать инновационные и эффективные веб-решения,
+          которые помогают нашим клиентам выделяться на рынке, привлекать новых
+          клиентов и развивать свой бизнес. Мы верим в то, что качественный
+          веб-сайт — это не просто визитная карточка, а фундамент для
+          онлайн-успеха.
+        </p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-4xl md:text-5xl lg:text-6xl my-8">Наши ценности</h2>
+        <ul class="list-disc list-inside text-lg md:text-xl pl-5">
+          <li>
+            <strong>Качество:</strong> Мы стремимся к совершенству в каждом
+            проекте, уделяя внимание деталям и используя передовые технологии.
+          </li>
+          <li>
+            <strong>Инновации:</strong> Мы постоянно изучаем новые тренды и
+            технологии, чтобы предлагать нашим клиентам самые современные и
+            эффективные решения.
+          </li>
+          <li>
+            <strong>Партнерство:</strong> Мы ценим долгосрочные отношения с
+            нашими клиентами, строя их на основе доверия, открытости и взаимного
+            уважения.
+          </li>
+          <li>
+            <strong>Результат:</strong> Успех наших клиентов — наш главный
+            приоритет. Мы создаем веб-сайты, которые работают на их цели.
+          </li>
+        </ul>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-4xl md:text-5xl lg:text-6xl my-8">
+          Наш стек технологий
+        </h2>
+        <p class="text-lg md:text-xl">
+          Мы владеем широким спектром современных технологий, что позволяет нам
+          реализовывать проекты любой сложности. В нашем арсенале:
+        </p>
+        <ul
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 text-lg pl-5"
+        >
+          <li>PHP</li>
+          <li>Vue.js</li>
+          <li>Django</li>
+          <li>React</li>
+          <li>и многое другое!</li>
+        </ul>
+        <p class="mt-4 text-lg md:text-xl">
+          Мы тщательно подбираем технологии для каждого проекта, чтобы
+          обеспечить оптимальную производительность, масштабируемость и удобство
+          использования.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl my-8">Чем мы занимаемся</h2>
+        <p class="text-lg md:text-xl">
+          WebStudio — это команда профессионалов, специализирующихся на
+          разработке, дизайне и продвижении веб-сайтов. Мы предлагаем полный
+          комплекс услуг, чтобы помочь вашему бизнесу успешно развиваться в
+          онлайн-среде.
+        </p>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+  </body>
+</html>

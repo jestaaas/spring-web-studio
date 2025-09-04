@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6"
+>
+  <header
+    th:fragment="common-header"
+    class="fixed top-0 left-0 w-full bg-white z-40 border-b-0 shadow-none"
+  >
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="flex items-center">
+        <span class="h-10 text-2xl font-extrabold">WebStudio</span>
+      </a>
+
+      <nav class="hidden md:flex space-x-8 items-center">
+        <a th:href="@{/services}" class="menu-item">Услуги</a>
+        <a th:href="@{/about}" class="menu-item">О нас</a>
+        <a th:href="@{/projects}" class="menu-item">Портфолио</a>
+        <a th:href="@{/contacts}" class="menu-item">Контакты</a>
+      </nav>
+
+      <div class="hidden md:flex items-center space-x-4">
+        <div sec:authorize="!isAuthenticated()">
+          <a th:href="@{/login}" class="menu-item">Войти</a>
+          <a th:href="@{/register}" class="menu-item ml-2">Регистрация</a>
+        </div>
+
+        <div sec:authorize="isAuthenticated()" class="flex items-center">
+          <a
+            th:if="${#authorization.expression('hasRole(''USER'')')}"
+            th:href="@{/applications}"
+            class="menu-item mr-3"
+            >Заявки</a
+          >
+          <a
+            th:if="${#authorization.expression('hasRole(''USER'')')}"
+            th:href="@{/applications/new}"
+            class="menu-item mr-3"
+            >Оставить заявку</a
+          >
+          <a
+            th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+            th:href="@{/admin/applications}"
+            class="menu-item mr-3"
+            >Админ</a
+          >
+
+          <form th:action="@{/logout}" method="post" class="inline">
+            <button type="submit" class="menu-item hover:text-red-500">
+              Выйти
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <button
+        id="mobile-menu-button"
+        class="md:hidden text-gray-700 dark:text-gray-300 focus:outline-none"
+      >
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden fixed inset-0 bg-white dark:bg-gray-900 z-50 flex flex-col items-center justify-center"
+    >
+      <button
+        id="close-menu-button"
+        class="absolute top-6 right-6 text-gray-700 dark:text-gray-300"
+      >
+        <i class="fas fa-times text-3xl"></i>
+      </button>
+
+      <nav class="flex flex-col space-y-8 text-center">
+        <a th:href="@{/services}" class="menu-item text-2xl">Услуги</a>
+        <a th:href="@{/about}" class="menu-item text-2xl">О нас</a>
+        <a th:href="@{/projects}" class="menu-item text-2xl">Портфолио</a>
+        <a th:href="@{/contacts}" class="menu-item text-2xl">Контакты</a>
+
+        <hr class="my-6 border-gray-200 dark:border-gray-700 w-1/2 mx-auto" />
+
+        <div sec:authorize="!isAuthenticated()" class="flex flex-col space-y-6">
+          <a th:href="@{/login}" class="menu-item text-2xl">Войти</a>
+          <a th:href="@{/register}" class="menu-item text-2xl">Регистрация</a>
+        </div>
+
+        <div
+          sec:authorize="isAuthenticated()"
+          class="flex flex-col items-center space-y-6"
+        >
+          <a
+            th:if="${#authorization.expression('hasRole(''USER'')')}"
+            th:href="@{/applications}"
+            class="menu-item text-2xl"
+            >Заявки</a
+          >
+          <a
+            th:if="${#authorization.expression('hasRole(''USER'')')}"
+            th:href="@{/applications/new}"
+            class="menu-item text-2xl"
+            >Оставить заявку</a
+          >
+          <a
+            th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+            th:href="@{/admin/applications}"
+            class="menu-item text-2xl"
+            >Админ</a
+          >
+          <form th:action="@{/logout}" method="post">
+            <button type="submit" class="menu-item text-2xl hover:text-red-500">
+              Выйти
+            </button>
+          </form>
+        </div>
+      </nav>
+    </div>
+  </header>
+</html>

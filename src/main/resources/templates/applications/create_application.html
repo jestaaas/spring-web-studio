@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  lang="ru"
+>
+  <head
+    th:replace="~{fragments/head :: common-head('Отправить заявку')}"
+  ></head>
+
+  <body>
+    <div th:replace="~{fragments/header :: common-header}"></div>
+
+    <div
+      class="container mx-auto mt-20 p-4 md:p-6 bg-white shadow-xl rounded-lg max-w-2xl"
+    >
+      <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
+        Создать новую заявку
+      </h1>
+
+      <div
+        th:if="${successMessage}"
+        class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded"
+      >
+        <p th:text="${successMessage}"></p>
+      </div>
+      <div
+        th:if="${errorMessage}"
+        class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded"
+      >
+        <p th:text="${errorMessage}"></p>
+      </div>
+
+      <form
+        th:action="@{/applications/create}"
+        th:object="${applicationForm}"
+        method="post"
+        enctype="multipart/form-data"
+        class="space-y-6"
+      >
+        <div>
+          <label
+            for="content"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Опишите вашу задачу:</label
+          >
+          <textarea
+            id="content"
+            th:field="*{content}"
+            rows="6"
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none form-input-focus sm:text-sm"
+            placeholder="Например, мне нужен дизайн для веб-сайта..."
+            required
+          ></textarea>
+          <div
+            th:if="${#fields.hasErrors('content')}"
+            th:errors="*{content}"
+            class="text-red-500 text-xs mt-1"
+          ></div>
+        </div>
+
+        <div>
+          <label
+            for="attachedFile"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Прикрепить файл (необязательно):</label
+          >
+          <input
+            type="file"
+            id="attachedFile"
+            name="attachedFile"
+            class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#fee2cc] file:text-[#FE7743] hover:file:bg-[#fe7743] hover:file:text-white transition duration-150 ease-in-out"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Выберите необходимые услуги:</label
+          >
+          <div
+            class="space-y-2 max-h-60 overflow-y-auto border border-gray-300 p-3 rounded-md"
+          >
+            <div th:each="service : ${allServices}" class="flex items-center">
+              <input
+                type="checkbox"
+                th:id="'service-' + ${service.id}"
+                th:value="${service.id}"
+                th:field="*{selectedServiceIds}"
+                class="h-4 w-4 text-[#FE7743] border-gray-300 rounded focus:ring-[#FE7743]"
+              />
+              <label
+                th:for="'service-' + ${service.id}"
+                th:text="${service.name}"
+                class="ml-2 block text-sm text-gray-900"
+              ></label>
+            </div>
+          </div>
+          <div
+            th:if="${#fields.hasErrors('selectedServiceIds')}"
+            th:errors="*{selectedServiceIds}"
+            class="text-red-500 text-xs mt-1"
+          ></div>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#FE7743] hover:bg-[#e66a3b] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FE7743] transition duration-150 ease-in-out"
+          >
+            Отправить заявку
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

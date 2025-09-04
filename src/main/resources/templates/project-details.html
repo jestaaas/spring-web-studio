@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/head :: common-head(${project.name})}"></head>
+  <body class="bg-white text-black">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+
+    <section class="container mx-auto px-4 sm:px-0 py-16">
+      <div class="mb-8 flex items-start gap-8">
+        <div class="flex-shrink-0 w-1/3 md:w-1/4 lg:w-1/5">
+          <img
+            th:if="${project.thumbnail}"
+            th:src="${project.thumbnail}"
+            alt="Project image"
+            class="rounded-md shadow-md w-full h-auto object-cover"
+          />
+          <p th:unless="${project.thumbnail}" class="text-gray-500 italic">
+            Изображение отсутствует
+          </p>
+        </div>
+        <div>
+          <h2
+            th:text="${project.name}"
+            class="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-2"
+          ></h2>
+          <p class="text-lg text-gray-600 mb-2">
+            Отрасль:
+            <span
+              th:text="${project.industry.name}"
+              class="font-semibold"
+            ></span>
+          </p>
+          <div class="mb-4 flex flex-wrap gap-2">
+            <span
+              th:each="serviceProject : ${project.serviceProjects}"
+              class="bg-white text-black rounded-lg px-3 py-1 text-sm font-medium flex items-center"
+            >
+              <span class="text-[#FE7743] mr-1">#</span>
+              <span th:text="${serviceProject.service.name}"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <th:block th:utext="${project.content}"></th:block>
+      </div>
+    </section>
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+
+    <style>
+      .project-content h3 {
+        font-size: 1.5rem;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+      }
+      .project-content h4 {
+        font-size: 1.3rem;
+        margin-top: 1.2em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+        font-style: italic;
+      }
+      .project-content h5 {
+        font-size: 1.1rem;
+        margin-top: 1em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+        text-decoration: underline;
+      }
+      .project-content ul,
+      .project-content ol {
+        margin-left: 1.5em;
+        margin-bottom: 1em;
+      }
+      .project-content li {
+        margin-bottom: 0.5em;
+      }
+      .project-content p {
+        margin-bottom: 1em; /* Увеличиваем отступ между параграфами */
+      }
+      .project-content strong {
+        font-weight: bolder;
+      }
+      .project-content em {
+        font-style: italic;
+      }
+      .project-content u {
+        text-decoration: underline;
+      }
+    </style>
+  </body>
+</html>

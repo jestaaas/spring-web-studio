@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+  <head th:replace="~{fragments/head :: common-head('Главная')}"></head>
+  <body class="flex flex-col">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+    <main
+      class="container lg:flex lg:flex-col lg:justify-center lg:h-[900px] mx-auto py-[60px] px-4 sm:px-0 relative pb-20"
+    >
+      <h1
+        class="text-5xl md:text-7xl lg:text-9xl text-left max-w-[1200px] mb-8"
+      >
+        Создаем <span class="text-[#FE7743]">веб-сайты</span>, которые работают
+        на ваш успех
+      </h1>
+
+      <div>
+        <div class="flex items-center space-x-4">
+          <div>
+            <span class="text-3xl font-extrabold text-[#FE7743]">100+</span>
+            <p class="text-sm text-gray-700">Сотрудников</p>
+          </div>
+          <div>
+            <span class="text-3xl font-extrabold text-[#FE7743]">1000+</span>
+            <p class="text-sm text-gray-700">Проектов</p>
+          </div>
+          <div>
+            <span class="text-3xl font-extrabold text-[#FE7743]">10 лет</span>
+            <p class="text-sm text-gray-700">На рынке</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <section class="container mx-auto px-4 sm:px-0 py-16">
+      <h2 class="text-3xl md:text-5xl lg:text-7xl my-8">О нас</h2>
+      <p class="text-2xl">
+        WebStudio — digital-продакшн полного цикла, с собственной продуктовой
+        аналитикой, дизайном, веб- и мобильной разработкой.
+      </p>
+    </section>
+
+    <section class="container mx-auto px-4 sm:px-0 py-16">
+      <h2 class="text-3xl md:text-5xl lg:text-7xl my-8">Наши ценности</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Инновации</h3>
+          <p class="text-lg">
+            Мы стремимся к постоянному поиску и внедрению передовых технологий и
+            подходов.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Качество</h3>
+          <p class="text-lg">
+            Мы уделяем особое внимание качеству нашей работы на каждом этапе
+            проекта.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Клиентоориентированность</h3>
+          <p class="text-lg">
+            Успех наших клиентов — наш главный приоритет. Мы всегда открыты к
+            сотрудничеству и учитываем их потребности.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto px-4 sm:px-0 py-16">
+      <h2 class="text-3xl md:text-5xl lg:text-7xl my-8">Наш стек технологий</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Фронтенд</h3>
+          <ul class="list-disc list-inside text-lg">
+            <li>HTML5</li>
+            <li>CSS3 (Tailwind CSS)</li>
+            <li>JavaScript (ES6+)</li>
+            <li>React</li>
+            <li>Vue.js</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Бекенд</h3>
+          <ul class="list-disc list-inside text-lg">
+            <li>Java (Spring Framework)</li>
+            <li>Python (Django, Flask)</li>
+            <li>Node.js (Express.js)</li>
+            <li>PHP (Laravel)</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Базы данных</h3>
+          <ul class="list-disc list-inside text-lg">
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>MongoDB</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Мобильная разработка</h3>
+          <ul class="list-disc list-inside text-lg">
+            <li>React Native</li>
+            <li>Flutter</li>
+            <li>Swift (iOS)</li>
+            <li>Kotlin (Android)</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2">Инструменты и другое</h3>
+          <ul class="list-disc list-inside text-lg">
+            <li>Git</li>
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>AWS, Google Cloud, Azure</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-4 sm:px-0">
+        <h2 class="text-3xl md:text-5xl lg:text-7xl my-8 text-center">
+          Как мы работаем
+        </h2>
+        <div class="max-w-3xl mx-auto relative">
+          <div class="relative pb-16">
+            <div class="flex items-center space-x-6">
+              <div
+                class="flex h-24 w-24 rounded-full bg-[#FE7743] items-center justify-center"
+              >
+                <span class="text-white font-bold text-3xl">1</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xl text-gray-500">
+                  <span
+                    class="font-semibold text-gray-900 text-3xl leading-tight"
+                    >Создайте и войдите в аккаунт</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="relative pb-16">
+            <div class="flex items-center space-x-6">
+              <div
+                class="flex h-24 w-24 rounded-full bg-[#FE7743] items-center justify-center"
+              >
+                <span class="text-white font-bold text-3xl">2</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xl text-gray-500">
+                  <span
+                    class="font-semibold text-gray-900 text-3xl leading-tight"
+                    >Опишите задачу, выберите услуги, при необходимости
+                    прикрепите файл</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="relative pb-0">
+            <div class="flex items-center space-x-6">
+              <div
+                class="flex h-24 w-24 rounded-full bg-[#FE7743] items-center justify-center"
+              >
+                <span class="text-white font-bold text-3xl">3</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xl text-gray-500">
+                  <span
+                    class="font-semibold text-gray-900 text-3xl leading-tight"
+                    >Следите за ходом заявки в личном кабинете</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container mx-auto px-4 sm:px-0">
+        <h2 class="text-3xl md:text-5xl lg:text-7xl my-8">Наши услуги</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            th:each="service : ${services}"
+            class="bg-white p-6 rounded-lg shadow-md"
+          >
+            <h3 class="text-2xl font-semibold mb-4" th:text="${service.name}">
+              Название услуги
+            </h3>
+            <p class="text-xl" th:text="${service.shortDescription}">
+              Короткое описание услуги
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto px-4 sm:px-0 py-16">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl md:text-5xl lg:text-7xl">Наши работы</h2>
+        <a
+          href="/projects"
+          class="text-black font-semibold flex items-center space-x-2"
+        >
+          Больше работ
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-[#FE7743]"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          th:each="project : ${projects}"
+          class="relative aspect-square overflow-hidden rounded-md shadow-md"
+        >
+          <img
+            th:src="${project.thumbnail}"
+            alt="Изображение проекта"
+            class="w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-110"
+          />
+          <div class="absolute top-2 left-2 flex flex-wrap gap-2">
+            <span
+              th:each="service : ${project.services}"
+              class="bg-white text-black rounded-lg px-3 py-1 text-sm font-medium flex items-center"
+            >
+              <span class="text-[#FE7743] mr-1">#</span>
+              <span th:text="${service}"></span>
+            </span>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-full bg-black/50 backdrop-blur-sm p-4"
+          >
+            <a th:href="@{/projects/{id}(id=${project.id})}" class="block">
+              <h3
+                th:text="${project.name}"
+                class="text-2xl md:text-3xl font-extrabold text-white drop-shadow-lg hover:underline transition"
+              ></h3>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+  </body>
+</html>

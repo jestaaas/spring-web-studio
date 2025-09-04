@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+  <head
+    th:replace="~{fragments/admin-head :: admin-head('Изменить проект')}"
+  ></head>
+
+  <body class="flex h-screen bg-gray-100">
+    <aside
+      th:replace="~{fragments/admin-sidebar :: admin-sidebar('projects')}"
+    ></aside>
+    <main class="content">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-semibold text-gray-800">
+          Редактировать проект
+        </h1>
+        <a
+          href="/admin/projects"
+          class="text-[#FE7743] hover:text-[#e66a3b] font-medium"
+        >
+          &larr; Вернуться к списку проектов
+        </a>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-lg p-6 md:p-8">
+        <form
+          th:action="@{/admin/projects/edit/{id}(id=${projectDto.id})}"
+          th:object="${projectDto}"
+          method="post"
+          enctype="multipart/form-data"
+          class="space-y-6"
+        >
+          <input type="hidden" th:field="*{id}" />
+
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Название проекта</label
+            >
+            <input
+              type="text"
+              th:field="*{name}"
+              id="name"
+              class="w-full p-2.5 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FE7743] focus:border-transparent transition duration-150"
+              placeholder="Введите название проекта"
+              required
+            />
+            <p
+              th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"
+              class="text-red-500 text-xs mt-1"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="content"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Полное описание проекта</label
+            >
+            <textarea
+              th:field="*{content}"
+              id="content"
+              class="tinymce"
+              rows="10"
+              placeholder="Введите подробное описание проекта..."
+            ></textarea>
+            <p
+              th:if="${#fields.hasErrors('content')}"
+              th:errors="*{content}"
+              class="text-red-500 text-xs mt-1"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="industry"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Отрасль проекта</label
+            >
+            <select
+              th:field="*{industryId}"
+              id="industry"
+              class="w-full p-2.5 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FE7743] focus:border-transparent transition duration-150"
+              required
+            >
+              <option value="" disabled>-- Выберите отрасль --</option>
+              <option
+                th:each="industry : ${allIndustries}"
+                th:value="${industry.id}"
+                th:text="${industry.name}"
+                th:selected="${industry.id == projectDto.industryId}"
+              ></option>
+            </select>
+            <p
+              th:if="${#fields.hasErrors('industryId')}"
+              th:errors="*{industryId}"
+              class="text-red-500 text-xs mt-1"
+            ></p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2"
+              >Связанные услуги</label
+            >
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 p-3 border border-gray-200 rounded-md max-h-60 overflow-y-auto"
+            >
+              <div
+                th:each="service : ${allServices}"
+                class="checkbox-container"
+              >
+                <input
+                  type="checkbox"
+                  th:value="${service.id}"
+                  th:id="'service-' + ${service.id}"
+                  name="serviceIds"
+                  class="focus:ring-[#FE7743] h-4 w-4 text-[#FE7743] border-gray-300 rounded"
+                  th:checked="${projectDto.serviceIds != null && projectDto.serviceIds.contains(service.id)}"
+                />
+                <label
+                  th:for="'service-' + ${service.id}"
+                  th:text="${service.name}"
+                  class="ml-2"
+                ></label>
+              </div>
+            </div>
+            <p
+              th:if="${#fields.hasErrors('serviceIds')}"
+              th:errors="*{serviceIds}"
+              class="text-red-500 text-xs mt-1"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="thumbnail"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Изображение (превью) проекта</label
+            >
+            <div th:if="${projectDto.currentThumbnailPath}" class="my-2">
+              <p class="text-sm text-gray-600 mb-1">Текущее изображение:</p>
+              <img
+                th:src="@{${projectDto.currentThumbnailPath}}"
+                alt="Текущее превью"
+                class="max-h-40 rounded border border-gray-200"
+              />
+              <p class="mt-1 text-xs text-gray-500">
+                Чтобы заменить, выберите новый файл. Если новый файл не выбран,
+                текущее изображение останется.
+              </p>
+            </div>
+            <input
+              type="file"
+              name="newThumbnailFile"
+              id="thumbnail"
+              class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#FE7743] file:text-white hover:file:bg-[#e66a3b] cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FE7743]"
+            />
+            <p class="mt-1 text-xs text-gray-500">
+              Рекомендуемый формат: PNG, JPG, GIF. Максимальный размер: 10MB.
+            </p>
+            <p
+              th:if="${#fields.hasErrors('newThumbnailFile')}"
+              th:errors="*{newThumbnailFile}"
+              class="text-red-500 text-xs mt-1"
+            ></p>
+          </div>
+
+          <div class="flex items-center justify-end pt-4">
+            <button
+              type="submit"
+              class="bg-[#FE7743] hover:bg-[#e66a3b] text-white font-semibold py-2.5 px-6 rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FE7743] focus:ring-opacity-75 transition duration-150"
+            >
+              Сохранить изменения
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <script
+      src="https://cdn.tiny.cloud/1/5hz6xc0py29hbhaxcle7b0rg0e11dmpgy2fbgtkj46pzermx/tinymce/7/tinymce.min.js"
+      referrerpolicy="origin"
+    ></script>
+
+    <script th:inline="javascript">
+      // Конфигурация для JS файла
+      window.SERVICE_FORM_CONFIG = {
+        csrfToken: /*[[${_csrf != null ? _csrf.token : ''}]]*/ "",
+        csrfHeader:
+          /*[[${_csrf != null ? _csrf.headerName : 'X-CSRF-TOKEN'}]]*/ "X-CSRF-TOKEN",
+      };
+    </script>
+
+    <!-- Подключение внешнего JS файла -->
+    <script src="/js/admin-textarea.js"></script>
+  </body>
+</html>

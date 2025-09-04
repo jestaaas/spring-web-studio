@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+  <head th:replace="~{fragments/head :: common-head('Наши услуги')}"></head>
+  <body class="flex flex-col">
+    <header th:replace="~{fragments/header :: common-header}"></header>
+
+    <main class="container mx-auto py-[60px] px-4 sm:px-0">
+      <h1
+        class="text-5xl md:text-7xl lg:text-9xl text-left max-w-[1200px] mb-8"
+      >
+        Наши <span class="text-[#FE7743]">услуги</span>
+      </h1>
+
+      <div class="flex flex-col h-full">
+        <div class="bg-white sticky top-0 z-10 border-b border-gray-200">
+          <nav class="flex space-x-4 overflow-x-auto">
+            <th:block th:each="service, index : ${services}">
+              <button
+                th:data-service-id="${service.id}"
+                th:data-service-content="${service.content}"
+                class="flex-shrink-0 px-4 py-2 text-gray-700 focus:outline-none"
+                th:classappend="${index == 0 ? 'active-tab relative' : ''}"
+                onclick="showContent(this)"
+              >
+                <span th:text="${service.name}"></span>
+                <span
+                  th:if="${index == 0}"
+                  class="absolute bottom-0 left-0 w-full h-1 bg-[#FE7743]"
+                ></span>
+              </button>
+            </th:block>
+          </nav>
+        </div>
+
+        <div
+          id="serviceContent"
+          class="mt-4 flex-grow overflow-y-auto bg-white rounded-md shadow-md p-4"
+          style="padding: 20px; line-height: 1.6; font-size: 1.1rem"
+        ></div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: common-footer}"></footer>
+
+    <style>
+      #serviceContent h3 {
+        font-size: 1.5rem;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+      }
+      #serviceContent h4 {
+        font-size: 1.3rem;
+        margin-top: 1.2em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+        font-style: italic;
+      }
+      #serviceContent h5 {
+        font-size: 1.1rem;
+        margin-top: 1em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+        text-decoration: underline;
+      }
+      #serviceContent ul,
+      #serviceContent ol {
+        margin-left: 1.5em;
+        margin-bottom: 1em;
+      }
+      #serviceContent li {
+        margin-bottom: 0.5em;
+      }
+      #serviceContent p {
+        margin-bottom: 1em; /* Увеличиваем отступ между параграфами */
+      }
+      #serviceContent strong {
+        font-weight: bolder;
+      }
+      #serviceContent em {
+        font-style: italic;
+      }
+      #serviceContent u {
+        text-decoration: underline;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script th:inline="javascript">
+      const servicesData = /*[[${services}]]*/ [];
+      const contentDiv = document.getElementById("serviceContent");
+      const tabButtons = document.querySelectorAll("nav button");
+
+      function showContent(tabButton) {
+        tabButtons.forEach((btn) => {
+          btn.classList.remove("active-tab", "relative");
+          const activeBar = btn.querySelector('span[class*="bg-[#FE7743]"]');
+          if (activeBar) {
+            activeBar.remove();
+          }
+        });
+
+        tabButton.classList.add("active-tab", "relative");
+        const activeBar = document.createElement("span");
+        activeBar.className =
+          "absolute bottom-0 left-0 w-full h-1 bg-[#FE7743]";
+        tabButton.appendChild(activeBar);
+
+        const serviceId = tabButton.getAttribute("data-service-id");
+        const service = servicesData.find((s) => s.id == serviceId);
+        if (service && service.content) {
+          contentDiv.innerHTML = `<div style="padding: 20px; line-height: 1.6; font-size: 1.1rem;">${marked.parse(
+            service.content
+          )}</div>`;
+          applyMarkdownStyles();
+        } else {
+          contentDiv.innerHTML = "<p>Контент отсутствует.</p>";
+        }
+      }
+
+      function applyMarkdownStyles() {
+        const contentElement = document.getElementById("serviceContent");
+        if (contentElement) {
+          const h3Elements = contentElement.querySelectorAll("h3");
+          h3Elements.forEach((h3) => {
+            h3.style.fontSize = "1.5rem";
+            h3.style.marginTop = "1.5em";
+            h3.style.marginBottom = "0.5em";
+            h3.style.fontWeight = "bold";
+          });
+          const h4Elements = contentElement.querySelectorAll("h4");
+          h4Elements.forEach((h4) => {
+            h4.style.fontSize = "1.3rem";
+            h4.style.marginTop = "1.2em";
+            h4.style.marginBottom = "0.5em";
+            h4.style.fontWeight = "bold";
+            h4.style.fontStyle = "italic";
+          });
+          const h5Elements = contentElement.querySelectorAll("h5");
+          h5Elements.forEach((h5) => {
+            h5.style.fontSize = "1.1rem";
+            h5.style.marginTop = "1em";
+            h5.style.marginBottom = "0.5em";
+            h5.style.fontWeight = "bold";
+            h5.style.textDecoration = "underline";
+          });
+          const ulElements = contentElement.querySelectorAll("ul");
+          ulElements.forEach((ul) => {
+            ul.style.marginLeft = "1.5em";
+            ul.style.marginBottom = "1em";
+          });
+          const olElements = contentElement.querySelectorAll("ol");
+          olElements.forEach((ol) => {
+            ol.style.marginLeft = "1.5em";
+            ol.style.marginBottom = "1em";
+          });
+          const liElements = contentElement.querySelectorAll("li");
+          liElements.forEach((li) => {
+            li.style.marginBottom = "0.5em";
+          });
+          const pElements = contentElement.querySelectorAll("p");
+          pElements.forEach((p) => {
+            p.style.marginBottom = "1em";
+          });
+          const strongElements = contentElement.querySelectorAll("strong");
+          strongElements.forEach((strong) => {
+            strong.style.fontWeight = "bolder";
+          });
+          const emElements = contentElement.querySelectorAll("em");
+          emElements.forEach((em) => {
+            em.style.fontStyle = "italic";
+          });
+          const uElements = contentElement.querySelectorAll("u");
+          uElements.forEach((u) => {
+            u.style.textDecoration = "underline";
+          });
+        }
+      }
+
+      // Добавляем этот блок для автоматической активации первой вкладки при загрузке страницы
+      document.addEventListener("DOMContentLoaded", () => {
+        if (tabButtons.length > 0) {
+          showContent(tabButtons[0]); // Активируем первую кнопку
+        }
+      });
+    </script>
+  </body>
+</html>

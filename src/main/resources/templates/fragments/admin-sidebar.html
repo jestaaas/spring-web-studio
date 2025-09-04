@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6"
+>
+  <aside th:fragment="admin-sidebar (activeTab)" class="sidebar">
+    <h2 class="text-2xl font-semibold mb-4">Админ-панель</h2>
+    <nav>
+      <a
+        th:href="@{/admin/services}"
+        th:classappend="${activeTab == 'services' ? 'active' : ''}"
+        >Услуги</a
+      >
+      <a
+        th:href="@{/admin/projects}"
+        th:classappend="${activeTab == 'projects' ? 'active' : ''}"
+        >Проекты</a
+      >
+      <a
+        th:href="@{/admin/industries}"
+        th:classappend="${activeTab == 'industries' ? 'active' : ''}"
+        >Отрасли</a
+      >
+      <a
+        th:href="@{/admin/applications}"
+        th:classappend="${activeTab == 'applications' ? 'active' : ''}"
+        >Заявки</a
+      >
+      <form th:action="@{/logout}" method="post" class="inline">
+        <button
+          type="submit"
+          class="block w-full text-left px-0 py-2 rounded-md text-gray-700 font-medium hover:text-[#fe7743]"
+        >
+          Выйти
+        </button>
+      </form>
+    </nav>
+  </aside>
+</html>

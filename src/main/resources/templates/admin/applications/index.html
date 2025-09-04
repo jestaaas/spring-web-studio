@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  lang="ru"
+>
+  <head th:replace="~{fragments/admin-head :: admin-head('Заявки')}"></head>
+
+  <body>
+    <aside
+      th:replace="~{fragments/admin-sidebar :: admin-sidebar('applications')}"
+    ></aside>
+    <main class="content">
+      <h1 class="text-3xl font-semibold mb-4">Все заявки пользователей</h1>
+
+      <div
+        th:if="${successMessage}"
+        class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-md"
+      >
+        <p th:text="${successMessage}"></p>
+      </div>
+      <div
+        th:if="${errorMessage}"
+        class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-md"
+      >
+        <p th:text="${errorMessage}"></p>
+      </div>
+
+      <div th:if="${#lists.isEmpty(applications)}" class="text-center py-10">
+        <p class="text-xl text-gray-500">Заявок не найдено.</p>
+        <img
+          th:src="@{/images/empty-box.svg}"
+          alt="Пусто"
+          class="mx-auto mt-4 h-40 w-40 opacity-50"
+        />
+      </div>
+
+      <div th:if="${!#lists.isEmpty(applications)}" class="overflow-x-auto">
+        <table
+          class="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg shadow-sm"
+        >
+          <thead class="bg-gray-100">
+            <tr>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                ID
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Пользователь
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Содержание
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Дата создания
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Файл
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Текущий статус
+              </th>
+              <th
+                scope="col"
+                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+              >
+                Изменить статус
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <tr
+              th:each="app : ${applications}"
+              class="hover:bg-gray-50 transition-colors duration-150"
+            >
+              <td
+                class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900"
+                th:text="${app.id}"
+              >
+                1
+              </td>
+              <td
+                class="px-4 py-3 whitespace-nowrap text-sm text-gray-700"
+                th:text="${app.user.email}"
+              >
+                user@example.com
+              </td>
+              <td
+                class="px-4 py-3 whitespace-normal text-sm text-gray-700 max-w-sm cursor-pointer hover:underline text-blue-600 show-full-text"
+                th:data-full-text="${app.content}"
+                th:text="${#strings.abbreviate(app.content, 100)}"
+              >
+                Описание...
+              </td>
+              <td
+                class="px-4 py-3 whitespace-nowrap text-sm text-gray-500"
+                th:text="${#temporals.format(app.creationDate, 'dd.MM.yyyy HH:mm')}"
+              >
+                01.01.2024 10:00
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                <a
+                  th:if="${app.attachedFile}"
+                  th:href="@{${app.attachedFile}}"
+                  target="_blank"
+                  class="text-indigo-600 hover:text-indigo-900 hover:underline"
+                  th:text="${app.attachedFile.contains('/') ? #strings.substring(app.attachedFile, app.attachedFile.lastIndexOf('/') + 1) : app.attachedFile}"
+                >
+                  файл.pdf
+                </a>
+                <span
+                  th:if="${app.attachedFile == null || app.attachedFile.isEmpty()}"
+                  >Нет</span
+                >
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap text-sm">
+                <span
+                  th:text="${app.status.name}"
+                  th:classappend="${#strings.equals(app.status.name, T(com.webstudio.web_studio_app.config.DataInitializer).DEFAULT_APPLICATION_STATUS) ? 'bg-blue-100 text-blue-800' : 
+                                  (#strings.equals(app.status.name, 'В обработке') ? 'bg-yellow-100 text-yellow-800' : 
+                                  (#strings.equals(app.status.name, 'Завершена') ? 'bg-green-100 text-green-800' : 
+                                  (#strings.equals(app.status.name, 'Отклонена') ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800')))} "
+                  class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                >
+                  Статус
+                </span>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                <form
+                  th:action="@{/admin/applications/update-status}"
+                  method="post"
+                  class="flex items-center space-x-2"
+                >
+                  <input
+                    type="hidden"
+                    name="applicationId"
+                    th:value="${app.id}"
+                  />
+                  <select name="newStatusId" class="table-form-select">
+                    <option
+                      th:each="statusOpt : ${allStatuses}"
+                      th:value="${statusOpt.id}"
+                      th:text="${statusOpt.name}"
+                      th:selected="${statusOpt.id == app.status.id}"
+                    >
+                      Статус...
+                    </option>
+                  </select>
+                  <button
+                    type="submit"
+                    class="table-form-button bg-[#FE7743] hover:bg-[#e66a3b] text-white font-semibold transition duration-150 ease-in-out px-4 py-2 rounded-md"
+                  >
+                    Обновить
+                  </button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <div
+      id="fullTextModal"
+      class="modal hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center z-50"
+    >
+      <div
+        class="modal-content bg-white p-6 rounded-lg shadow-xl w-full md:w-3/4 lg:w-1/2 relative"
+      >
+        <span
+          class="close-button absolute top-2 right-4 text-gray-700 text-3xl font-bold cursor-pointer"
+          id="closeModalButton"
+          >&times;</span
+        >
+        <h2 class="text-xl font-bold mb-4">Полный текст заявки</h2>
+        <p id="modalContent" class="text-gray-800 whitespace-pre-wrap"></p>
+      </div>
+    </div>
+
+    <script>
+      // Получаем ссылки на элементы DOM
+      const modal = document.getElementById("fullTextModal");
+      const modalContentParagraph = document.getElementById("modalContent");
+      const closeModalButton = document.getElementById("closeModalButton");
+      const showFullTextElements = document.querySelectorAll(".show-full-text");
+
+      // Добавляем обработчик клика для каждого элемента с сокращенным текстом
+      showFullTextElements.forEach((element) => {
+        element.addEventListener("click", () => {
+          const fullText = element.getAttribute("data-full-text");
+          modalContentParagraph.textContent = fullText;
+          modal.classList.remove("hidden"); // Показываем модальное окно
+        });
+      });
+
+      // Добавляем обработчик клика для кнопки закрытия
+      closeModalButton.addEventListener("click", () => {
+        modal.classList.add("hidden"); // Скрываем модальное окно
+      });
+
+      // Добавляем обработчик клика вне модального окна для его закрытия
+      window.addEventListener("click", (event) => {
+        if (event.target == modal) {
+          modal.classList.add("hidden"); // Скрываем модальное окно
+        }
+      });
+    </script>
+  </body>
+</html>
